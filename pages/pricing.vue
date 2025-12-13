@@ -1,107 +1,73 @@
 <template>
-  <div class="bg-slate-50 min-h-screen">
-    <div class="container py-16">
-      <h1 class="text-3xl font-semibold text-itologist-navy mb-3">
-        Simple, transparent pricing
-      </h1>
-      <p class="text-slate-600 mb-10 max-w-2xl">
-        Every business is different, but the pattern is the same: a few well-chosen
-        automations can save hours every week. These example plans give a sense of how
-        we typically work. We'll confirm exact pricing after understanding your
-        workflows.
+  <div class="max-w-5xl mx-auto px-6 py-16 space-y-20">
+    <!-- HEADER -->
+    <section class="text-center">
+      <h1 class="text-4xl font-bold mb-4 dark:text-slate-100">Pricing</h1>
+      <p class="text-gray-600 text-lg max-w-2xl mx-auto dark:text-slate-300">
+        Simple, predictable pricing designed for New Zealand small businesses. No contracts, no
+        surprises — stay only if you're getting value.
       </p>
+    </section>
 
-      <div class="grid md:grid-cols-3 gap-6">
-        <div
-          v-for="plan in plans"
-          :key="plan.name"
-          class="rounded-2xl border p-6 flex flex-col"
-          :class="plan.featured ? 'border-itologist-teal bg-white shadow-lg' : 'border-slate-200 bg-white shadow-sm'"
-        >
-          <h2 class="text-lg font-semibold text-itologist-navy mb-1">
-            {{ plan.name }}
-          </h2>
-          <p class="text-sm text-itologist-teal font-medium mb-2">
-            {{ plan.price }}
-          </p>
-          <p class="text-sm text-slate-600 mb-4">
-            {{ plan.description }}
-          </p>
-          <ul class="text-sm text-slate-600 space-y-2 mb-6">
-            <li
-              v-for="feature in plan.features"
-              :key="feature"
-              class="flex items-start gap-2"
-            >
-              <span
-                class="mt-1 h-1.5 w-1.5 rounded-full bg-itologist-teal"
-              />
-              <span>{{ feature }}</span>
-            </li>
-          </ul>
-          <div class="mt-auto">
-            <NuxtLink
-              to="/contact"
-              class="inline-flex w-full items-center justify-center rounded-full border border-itologist-teal bg-itologist-teal px-4 py-2 text-sm font-medium text-white hover:bg-itologist-tealDark"
-            >
-              Talk about this plan
-            </NuxtLink>
-          </div>
+    <!-- PROJECT SETUP -->
+    <section>
+      <h2 class="text-2xl font-bold mb-6 dark:text-slate-100">Project Setup (One-Off)</h2>
+
+      <div class="space-y-6 text-gray-700 dark:text-slate-300">
+        <div>
+          <h3 class="font-semibold text-lg">Automation Setup</h3>
+          <p>$350–$900 per workflow</p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-lg">Website Hosting Setup</h3>
+          <p>$250–$700</p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-lg">On-site Automation Appliance</h3>
+          <p>$350–$700 (optional for data sovereignty)</p>
         </div>
       </div>
+    </section>
 
-      <div class="mt-10 text-xs text-slate-500 max-w-2xl">
-        All pricing excludes GST and is subject to final scoping. We'll always be
-        clear about costs before any work begins.
-      </div>
-    </div>
+    <!-- MONTHLY PACKAGES -->
+    <section>
+      <h2 class="text-2xl font-bold mb-8 dark:text-slate-100">Monthly Subscriptions</h2>
+      <PricingTable />
+    </section>
+
+    <!-- ADD-ONS -->
+    <section>
+      <h2 class="text-2xl font-bold mb-6 dark:text-slate-100">Optional Add-Ons</h2>
+      <ul class="list-disc ml-6 text-gray-700 space-y-3 dark:text-slate-300">
+        <li>Additional automations — $250–$600/mo each</li>
+        <li>Additional monitoring — $10–$30 per device/service</li>
+        <li>After-hours support — $99 per incident or $149/mo</li>
+      </ul>
+    </section>
+
+    <!-- SAVINGS CALCULATOR -->
+    <section>
+      <h2 class="text-2xl font-bold mb-6 dark:text-slate-100">Savings Calculator</h2>
+      <p class="text-gray-600 mb-6 dark:text-slate-300">
+        See how much time and money automation could save your business each month.
+      </p>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold mb-6 dark:text-slate-100">Savings Calculator</h2>
+      <p class="text-gray-600 mb-6 dark:text-slate-300">
+        See how much time and money automation could save your business each month.
+      </p>
+
+      <Calculator />
+    </section>
   </div>
 </template>
 
-<script setup lang="ts">
-interface Plan {
-  name: string;
-  price: string;
-  description: string;
-  features: string[];
-  featured?: boolean;
-}
-
-const plans: Plan[] = [
-  {
-    name: "Starter Automation",
-    price: "From $XXX / month",
-    description: "For automating one core workflow in your business.",
-    features: [
-      "1–2 key automations",
-      "Connects 2–3 existing systems",
-      "Monitoring & email support",
-      "Monthly report of time saved"
-    ]
-  },
-  {
-    name: "Operations Pack",
-    price: "From $XXX / month",
-    description: "For businesses ready to automate multiple processes.",
-    features: [
-      "Up to 5 automations",
-      "Connects 3–6 systems",
-      "Priority support",
-      "Quarterly optimisation review"
-    ],
-    featured: true
-  },
-  {
-    name: "Full Stack Partner",
-    price: "Custom",
-    description:
-      "For businesses wanting ongoing automation, web app development and managed hosting.",
-    features: [
-      "Unlimited automation roadmap",
-      "Custom web app development",
-      "Managed hosting in redundant data centers",
-      "Dedicated contact & SLA"
-    ]
-  }
-];
+<script setup>
+import PricingTable from '~/components/PricingTable.vue'
+import Calculator from '~/components/CalculatorSavings.vue'
 </script>
+
+<style scoped></style>

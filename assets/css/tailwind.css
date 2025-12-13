@@ -1,15 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* provide fallback color tokens if needed */
+  }
+
+  html,
   body {
-    @apply bg-slate-50 text-slate-900;
+    /* Use the Inter font defined in Tailwind config */
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface text-slate-900;
+  }
+
+  /* Dark mode body colours */
+  .dark body {
+    @apply bg-slate-900 text-slate-100;
   }
 }
 
 @layer components {
   .container {
     @apply mx-auto px-4 max-w-6xl;
+  }
+
+  /* Utility-like semantic classes for primary buttons */
+  .btn-primary {
+    @apply inline-flex items-center rounded-full bg-primary-600 text-white px-4 py-2;
+  }
+  .btn-primary:hover {
+    @apply bg-primary-700;
   }
 }
